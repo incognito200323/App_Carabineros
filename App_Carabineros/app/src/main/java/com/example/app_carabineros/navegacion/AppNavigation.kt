@@ -47,7 +47,6 @@ fun AppNavigation(
     val calificaciones = remember { mutableStateListOf<Calificacion>() }
     val scope = rememberCoroutineScope()
 
-    // Carga las calificaciones desde Render cada vez que cambia el usuario logueado
     LaunchedEffect(usuarioActivo?.rut) {
         val rut = usuarioActivo?.rut
         calificaciones.clear()
@@ -99,15 +98,9 @@ fun AppNavigation(
                         calificaciones.clear()
                         pantallaActual = Pantalla.LOGIN
                     },
-                    onAbrirDocumentos = {
-                        pantallaActual = Pantalla.DOCUMENTOS
-                    },
-                    onAbrirTrivias = {
-                        pantallaActual = Pantalla.TRIVIAS
-                    },
-                    onAbrirCalificaciones = {
-                        pantallaActual = Pantalla.CALIFICACIONES
-                    }
+                    onAbrirDocumentos = { pantallaActual = Pantalla.DOCUMENTOS },
+                    onAbrirTrivias = { pantallaActual = Pantalla.TRIVIAS },
+                    onAbrirCalificaciones = { pantallaActual = Pantalla.CALIFICACIONES }
                 )
             } else {
                 pantallaActual = Pantalla.LOGIN
@@ -125,7 +118,7 @@ fun AppNavigation(
                 val rut = usuarioActivo?.rut ?: return@PantallaTrivias
                 val fechaHoy = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
                 val nueva = Calificacion(
-                    id = 0,
+                    id = null,
                     rutUsuario = rut,
                     asignatura = asignatura,
                     evaluacion = evaluacion,
@@ -142,18 +135,16 @@ fun AppNavigation(
                         if (guardada != null) {
                             calificaciones.add(0, guardada)
                         } else {
-                            val idLocal = (calificaciones.maxOfOrNull { it.id } ?: 0) + 1
+                            val idLocal = (calificaciones.maxOfOrNull { it.id ?: 0 } ?: 0) + 1
                             calificaciones.add(0, nueva.copy(id = idLocal))
                         }
                     } catch (_: Exception) {
-                        val idLocal = (calificaciones.maxOfOrNull { it.id } ?: 0) + 1
+                        val idLocal = (calificaciones.maxOfOrNull { it.id ?: 0 } ?: 0) + 1
                         calificaciones.add(0, nueva.copy(id = idLocal))
                     }
                 }
             },
-            onIrACalificaciones = {
-                pantallaActual = Pantalla.CALIFICACIONES
-            }
+            onIrACalificaciones = { pantallaActual = Pantalla.CALIFICACIONES }
         )
 
         Pantalla.CALIFICACIONES -> PantallaCalificaciones(

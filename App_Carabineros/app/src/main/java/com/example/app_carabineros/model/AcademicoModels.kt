@@ -11,7 +11,7 @@ data class PreguntaTrivia(
 )
 
 data class Calificacion(
-    val id: Int = 0,
+    val id: Int? = null,
     val rutUsuario: String = "",
     val asignatura: String,
     val evaluacion: String,

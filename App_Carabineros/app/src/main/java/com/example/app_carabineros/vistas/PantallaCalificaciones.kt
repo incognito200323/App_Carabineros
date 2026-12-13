@@ -133,7 +133,7 @@ fun PantallaCalificaciones(
                 }
             }
 
-            items(calificaciones, key = { it.id }) { item ->
+            items(calificaciones, key = { it.id ?: it.hashCode() }) { item ->
                 TarjetaCalificacion(calificacion = item)
             }
         }
