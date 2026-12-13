@@ -106,33 +106,44 @@ fun PantallaPrincipal(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column(modifier = Modifier.padding(vertical = 4.dp)) {
-                Text(
-                    text = "¡Hola, ${usuario.nombre}!",
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = VerdeEsfocarOscuro
-                )
-                Text(
-                    text = "RUT: ${usuario.rut}",
-                    fontSize = 14.sp,
-                    color = Color.DarkGray
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(9.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFF1B8A4B))
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                AvatarConCamara()
+
+                Spacer(modifier = Modifier.width(14.dp))
+
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Estudiante activo",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = Color(0xFF1B8A4B)
+                        text = "¡Hola, ${usuario.nombre}!",
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = VerdeEsfocarOscuro
                     )
+                    Text(
+                        text = "RUT: ${usuario.rut}",
+                        fontSize = 14.sp,
+                        color = Color.DarkGray
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(9.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF1B8A4B))
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "Estudiante activo · Toca el ícono para foto",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = Color(0xFF1B8A4B)
+                        )
+                    }
                 }
             }
 
@@ -167,6 +178,8 @@ fun PantallaPrincipal(
                 icono = Icons.Default.AutoAwesome,
                 onClick = onAbrirAsistenteIA
             )
+
+            TarjetaEfemerideAcademica()
         }
     }
 }

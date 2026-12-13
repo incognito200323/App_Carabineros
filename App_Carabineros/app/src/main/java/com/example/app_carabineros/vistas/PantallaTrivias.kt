@@ -1,5 +1,10 @@
 package com.example.app_carabineros.vistas
 
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -57,6 +63,7 @@ fun PantallaTrivias(
     onIrACalificaciones: () -> Unit
 ) {
     val preguntas = remember { DatosAcademicosIniciales.preguntasEsfocar }
+    val context = LocalContext.current
     var indiceActual by remember { mutableIntStateOf(0) }
     var opcionSeleccionada by remember { mutableStateOf<Int?>(null) }
     var respuestasCorrectas by remember { mutableIntStateOf(0) }
@@ -246,9 +253,11 @@ fun PantallaTrivias(
                         onClick = {
                             if (opcionSeleccionada == null) {
                                 opcionSeleccionada = index
-                                if (index == pregunta.indiceCorrecto) {
+                                val acierto = index == pregunta.indiceCorrecto
+                                if (acierto) {
                                     respuestasCorrectas++
                                 }
+                                vibrarRespuesta(context, acierto)
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),
@@ -297,5 +306,29 @@ fun PantallaTrivias(
                 }
             }
         }
+    }
+}
+
+private fun vibrarRespuesta(context: Context, esCorrecta: Boolean) {
+    val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val manager = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+        manager.defaultVibrator
+    } else {
+        @Suppress("DEPRECATION")
+        context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+    }
+
+    if (!vibrator.hasVibrator()) return
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val efecto = if (esCorrecta) {
+            VibrationEffect.createOneShot(80, VibrationEffect.DEFAULT_AMPLITUDE)
+        } else {
+            VibrationEffect.createWaveform(longArrayOf(0, 120, 80, 120), -1)
+        }
+        vibrator.vibrate(efecto)
+    } else {
+        @Suppress("DEPRECATION")
+        vibrator.vibrate(if (esCorrecta) 80L else 250L)
     }
 }
