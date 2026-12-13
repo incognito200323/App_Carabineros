@@ -1,5 +1,6 @@
 package com.example.app_carabineros.network
 
+import com.example.app_carabineros.model.Calificacion
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -26,4 +27,10 @@ interface EsfocarApiService {
 
     @DELETE("api/v1/documentos/{id}")
     suspend fun eliminarDocumento(@Path("id") id: Int): Response<Unit>
+
+    @GET("api/v1/calificaciones/{rut}")
+    suspend fun obtenerCalificaciones(@Path("rut") rut: String): Response<List<Calificacion>>
+
+    @POST("api/v1/calificaciones")
+    suspend fun guardarCalificacion(@Body calificacion: Calificacion): Response<Calificacion>
 }
